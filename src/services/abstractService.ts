@@ -20,7 +20,7 @@ export default abstract class AbstractService<T> {
             limit,
             totalItens,
             previous: current > 1 ? current-1 : null,
-            next: current+1,
+            next: currentPage < totalPages ? currentPage+1 : null,
             totalPages,
             itens,
             message

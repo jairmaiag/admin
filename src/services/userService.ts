@@ -1,5 +1,3 @@
-import { PaginationRequest, PaginationResponse } from "../@types/pagination";
-import StatusCodeEnum from "../@types/statusCodeEnum";
 import Usuario from "../models/usuarioModel";
 import AbstractService from "./abstractService";
 
@@ -13,9 +11,5 @@ export default class UserService extends AbstractService<Usuario> {
             { id: 4, nome: 'Alice Brown', email: 'alice.brown@example.com' },
             { id: 5, nome: 'Bob Johnson', email: 'bob.johnson@example.com' }
         ]);
-    }
-    
-    // public getUserById(id: number): Usuario | undefined {
-    //     return this.users.find(user => user.id === id);
-    // }
+    }    
 }
