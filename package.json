@@ -13,7 +13,7 @@
   "author": "Jair M. Diniz (https://github.com/jairmaiag)",
   "license": "ISC",
   "engines": {
-    "node": "=21.1.0"
+    "node": "=24.11.0"
   },
   "os": [
     "linux"
