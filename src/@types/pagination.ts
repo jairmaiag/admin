@@ -1,8 +1,5 @@
-export interface Message {
-    status: number;
-    message: string;
+import Message from "./message";
 
-}
 export interface PaginationRequest {
     limit: number;
     current: number;
