@@ -13,6 +13,10 @@ export default abstract class AbstractRouter<T extends ModelBase, U extends Abst
         this.service = service;
     }
     
+    addNewRoute(router: Router): void {
+        this.router.use(router);
+    }
+
     configureRoutes(): Router {
         this.router.get(this.path, (req: Request, res: Response) => {
             const limit = parseInt(req.query.limit as string) || 10;

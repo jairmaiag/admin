@@ -1,3 +1,4 @@
+import ResponseDefault from "../@types/responseDefault";
 import Usuario from "../models/usuarioModel";
 import AbstractService from "./abstractService";
 
@@ -11,5 +12,8 @@ export default class UserService extends AbstractService<Usuario> {
             { id: 4, nome: 'Alice Brown', email: 'alice.brown@example.com' },
             { id: 5, nome: 'Bob Johnson', email: 'bob.johnson@example.com' }
         ]);
-    }    
+    }
+    requestPasswordReset(email: string): ResponseDefault {
+        return { message: `Envia solicitação de redefinição de senha para o email: '${email}'` };
+    }
 }
