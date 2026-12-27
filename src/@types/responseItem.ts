@@ -1,6 +1,6 @@
 import Message from "./message";
 
 export default interface ResponseItem<T> {
-    item: T | undefined;
+    entity: T | undefined;
     message: Message;
 }

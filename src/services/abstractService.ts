@@ -30,39 +30,39 @@ export default abstract class AbstractService<T extends ModelBase> {
     }
 
     public getOneById(id: number): ResponseItem<T> {
-        const item = this.data.find((item: T) => item.id === id);
-        const message = { status: item ? StatusCodeEnum.OK : StatusCodeEnum.NO_CONTENT, message: "Ok" };
-        return { item, message };
+        const entity = this.data.find((entity: T) => entity.id === id);
+        const message = { status: entity ? StatusCodeEnum.OK : StatusCodeEnum.NO_CONTENT, message: "Ok" };
+        return { entity, message };
     }
 
-    public save(item: T): ResponseItem<T> {
-        item.id = this.data.length > 0 ? Math.max(...this.data.map((existingItem: T) => existingItem.id)) + 1 : 1;
-        this.data.push(item);
+    public save(entity: T): ResponseItem<T> {
+        entity.id = this.data.length > 0 ? Math.max(...this.data.map((existingItem: T) => existingItem.id)) + 1 : 1;
+        this.data.push(entity);
         const message = { status: StatusCodeEnum.CREATED, message: "Ok" };
-        return { item, message };
+        return { entity, message };
     }
     
-    public update(item: T): ResponseItem<T> {
-        const existingItemIndex = this.data.findIndex((existingItem: T) => existingItem.id === item.id);
+    public update(entity: T): ResponseItem<T> {
+        const existingItemIndex = this.data.findIndex((existingItem: T) => existingItem.id === entity.id);
         let status = StatusCodeEnum.NO_CONTENT;
         if (existingItemIndex !== -1) {
-            this.data[existingItemIndex] = item;
+            this.data[existingItemIndex] = entity;
             status = StatusCodeEnum.OK;
         }
         const message = { status, message: "Ok" };
-        return { item, message };
+        return { entity, message };
     }
  
     public delete(id: number): ResponseItem<T> {
         const existingItemIndex = this.data.findIndex((existingItem: T) => existingItem.id === id);
         let status = StatusCodeEnum.NO_CONTENT;
-        let item: T | undefined = undefined;
+        let entity: T | undefined = undefined;
         if (existingItemIndex !== -1) {
-            item = this.data[existingItemIndex];
+            entity = this.data[existingItemIndex];
             this.data.splice(existingItemIndex, 1);
             status = StatusCodeEnum.OK;
         }
         const message = { status, message: "Ok" };
-        return { item, message };
+        return { entity, message };
     }
 }
